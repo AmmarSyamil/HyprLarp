@@ -5,7 +5,7 @@ project(HyprLarp)
 find_package(Qt6 COMPONENTS Widgets REQUIRED)   # or Qt5 if you use that
 
 # ---------- OpenCV ----------
-find_package(OpenCV REQUIRED)
+find_package(OpenCV REQUIRED COMPONENTS core videoio)
 
 # ---------- Executable ----------
 add_executable(GUI

@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 project(HyprLarp)
 find_package(Qt6 COMPONENTS Widgets REQUIRED)
 
-find_package(OpenCV REQUIRED)
+find_package(OpenCV REQUIRED COMPONENTS core videoio)
 find_package(simdjson REQUIRED)
 add_executable(hyprlarp
     ../main.cpp

@@ -31,7 +31,7 @@
 #include <QRadialGradient>
 #include <QGraphicsDropShadowEffect>
 
-#include <opencv2/opencv.hpp>
+#include <opencv2/videoio.hpp>
 #include <cmath>
 #include <algorithm>
 
