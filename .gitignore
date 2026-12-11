@@ -1,6 +1,7 @@
 # Build directories
 build/
 cmake-build-*/
+build-optimized/
 
 # CMake
 CMakeUserPresets.json
@@ -26,8 +27,15 @@ hyprlarp
 .DS_Store
 Thumbs.db
 
+# Python caches
+__pycache__/
+*.py[cod]
+
 # Test outputs
+testPID
+Testing/
 *.ppm
 output.txt
 
+# Generated source dumps
 stuff.txt

@@ -1,0 +1,3 @@
+Checks: '-*,bugprone-use-after-move,bugprone-unused-raii,bugprone-sizeof-expression,modernize-use-nullptr,performance-unnecessary-copy-initialization,performance-unnecessary-value-param'
+HeaderFilterRegex: '(^|/)(src|tests)/'
+FormatStyle: file

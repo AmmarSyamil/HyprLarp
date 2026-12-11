@@ -10,17 +10,9 @@ https://github.com/user-attachments/assets/17e744c0-98ad-43b6-836a-fc83983d261c
 ---
 ## How It Works
 
-HyprLarp consist of producer and consumer.
+One producer decodes and publishes timed RGBA frames to a shared-memory ring. A consumer in each Kitty terminal listens for Hyprland events, measures its terminal grid, and renders only the part of the video that overlaps that grid.
 
-The producer process is responsible for
-
-- Reading the video
-- Monitoring Hyprland events
-- Detecting terminal geometry
-- Computing viewport layouts
-
-The resulting layout will be given to each consumer.
-Each consumer only renders the portion of the video visible inside its terminal window.
+See [architecture](docs/architecture.md), [rendering](docs/rendering.md), and [development and testing](docs/development.md).
 
 ---
 
@@ -33,17 +25,12 @@ Currently supported on
 - Hyprland
 - Kitty Terminal
 
-Dependencies include
-
-- FFmpeg
-- simdjson
-- Qt6
-- CMake
+Building from source requires a C++20 compiler, CMake, `pkg-config`, FFmpeg, simdjson, nlohmann JSON, Qt 6 Widgets, and OpenCV (`core` and `videoio`).
 
 ---
 
 
-## Instalation
+## Installation
 ### AUR
 
 ```bash
@@ -56,14 +43,10 @@ yay -S hyprlarp
 git clone https://github.com/AmmarSyamil/HyprLarp.git
 
 cd HyprLarp
-
-mkdir build
-cd build
-
-cmake ..
-make
-
-sudo make install
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+sudo cmake --install build
 ```
 
 ---
@@ -71,35 +54,35 @@ sudo make install
 Launch the configuration utility
 
 > [!WARNING]
-> Due to early development, higher resolution video might not reliably rendered correctly. Please use lower resolution video or the video.mp4 from this repos as an example.
+> Higher-resolution videos are more demanding. For a first run, choose the small clip at [`assets/video.mp4`](assets/video.mp4).
 
 
 
 ```bash
-HyprLarp -s # Or HyprLarp --setting
+hyprlarp --setting # or -s; does not require Kitty
 ```
 
-Main usage
+From each Kitty terminal you want to use as part of the canvas:
 
 ```bash
-HyprLarp
+hyprlarp
 ```
 
 
 Start the producer manually
 
 ```bash
-HyprLarp -p # Or HyprLarp --producer
+hyprlarp --producer # or -p; run from Kitty
 ```
 
 Display help
 
 ```bash
-HyprLarp -h # Or HyprLarp --help
+hyprlarp --help # or -h
 ```
 
 ## Configuration
-Configuration file is set by the configuration utility (-s flag).
+The settings GUI, producer, and consumers use the same JSON file. The default path is below. If `XDG_CONFIG_HOME` is set to an absolute directory, HyprLarp uses `HyprLarp.json` in that directory instead.
 
 ```text
 ~/.config/HyprLarp.json
